@@ -1,0 +1,632 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "appVersion": "0.6.0",
+  "defaultSlots": [
+    "C",
+    "Dm",
+    "Em",
+    "F",
+    "G",
+    "Am"
+  ],
+  "chordSlots": {
+    "count": 6,
+    "unique": true,
+    "field": "chordSlots",
+    "meaning": "per-song slots; defaults to C Dm Em F G Am"
+  },
+  "transpose": {
+    "field": "transpose",
+    "semitones": [
+      -12,
+      12
+    ],
+    "shapesUnchanged": true
+  },
+  "bpmRange": [
+    40,
+    160
+  ],
+  "maxBars": 256,
+  "chords": [
+    {
+      "name": "C",
+      "gesture": 1,
+      "frets": [
+        -1,
+        3,
+        2,
+        0,
+        1,
+        0
+      ],
+      "bassString": 5
+    },
+    {
+      "name": "Dm",
+      "gesture": 2,
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        3,
+        1
+      ],
+      "bassString": 4
+    },
+    {
+      "name": "Em",
+      "gesture": 3,
+      "frets": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "F",
+      "gesture": 4,
+      "frets": [
+        1,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "G",
+      "gesture": 5,
+      "frets": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        3
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "Am",
+      "gesture": 6,
+      "frets": [
+        -1,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "bassString": 5
+    },
+    {
+      "name": "D",
+      "gesture": null,
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        3,
+        2
+      ],
+      "bassString": 4
+    },
+    {
+      "name": "E7",
+      "gesture": null,
+      "frets": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "Fm",
+      "gesture": null,
+      "frets": [
+        1,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "G7",
+      "gesture": null,
+      "frets": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "Dsus4",
+      "gesture": null,
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        3,
+        3
+      ],
+      "bassString": 4
+    }
+  ],
+  "meters": {
+    "4/4": {
+      "beats": 4,
+      "division": 2,
+      "labels": [
+        "1",
+        "与",
+        "2",
+        "与",
+        "3",
+        "与",
+        "4",
+        "与"
+      ],
+      "beatName": "四分音符"
+    },
+    "3/4": {
+      "beats": 3,
+      "division": 2,
+      "labels": [
+        "1",
+        "与",
+        "2",
+        "与",
+        "3",
+        "与"
+      ],
+      "beatName": "四分音符"
+    },
+    "6/8": {
+      "beats": 2,
+      "division": 3,
+      "labels": [
+        "1",
+        "la",
+        "li",
+        "2",
+        "la",
+        "li"
+      ],
+      "beatName": "附点四分音符（大拍）"
+    }
+  },
+  "patterns": [
+    {
+      "id": "down-4",
+      "name": "四拍入门",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "每拍一次下扫；第一拍略重。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "down"
+        },
+        {
+          "step": 4,
+          "action": "down"
+        },
+        {
+          "step": 6,
+          "action": "down"
+        }
+      ]
+    },
+    {
+      "id": "pop-8",
+      "name": "流行八分",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "下、空、下上、空上、下上。空拍缓慢回位，不做发力扫弦。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "down"
+        },
+        {
+          "step": 3,
+          "action": "up"
+        },
+        {
+          "step": 5,
+          "action": "up"
+        },
+        {
+          "step": 6,
+          "action": "down"
+        },
+        {
+          "step": 7,
+          "action": "up"
+        }
+      ]
+    },
+    {
+      "id": "pop-cut",
+      "name": "流行切音",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "第2、4拍切断余音；切音本身不发新音。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "cut"
+        },
+        {
+          "step": 3,
+          "action": "up"
+        },
+        {
+          "step": 4,
+          "action": "down"
+        },
+        {
+          "step": 6,
+          "action": "cut"
+        },
+        {
+          "step": 7,
+          "action": "up"
+        }
+      ]
+    },
+    {
+      "id": "pop-chuck",
+      "name": "流行拍弦",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "第2、4拍发嚓声并收音；拍弦和安静止音是两种动作。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "chuck"
+        },
+        {
+          "step": 3,
+          "action": "up"
+        },
+        {
+          "step": 4,
+          "action": "down"
+        },
+        {
+          "step": 6,
+          "action": "chuck"
+        },
+        {
+          "step": 7,
+          "action": "up"
+        }
+      ]
+    },
+    {
+      "id": "muted-8",
+      "name": "八分闷扫",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "每个八分音符发出短促闷音，1、3拍稍重。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "palmMute": true,
+          "accent": true
+        },
+        {
+          "step": 1,
+          "action": "up",
+          "palmMute": true,
+          "accent": false
+        },
+        {
+          "step": 2,
+          "action": "down",
+          "palmMute": true,
+          "accent": false
+        },
+        {
+          "step": 3,
+          "action": "up",
+          "palmMute": true,
+          "accent": false
+        },
+        {
+          "step": 4,
+          "action": "down",
+          "palmMute": true,
+          "accent": true
+        },
+        {
+          "step": 5,
+          "action": "up",
+          "palmMute": true,
+          "accent": false
+        },
+        {
+          "step": 6,
+          "action": "down",
+          "palmMute": true,
+          "accent": false
+        },
+        {
+          "step": 7,
+          "action": "up",
+          "palmMute": true,
+          "accent": false
+        }
+      ]
+    },
+    {
+      "id": "arp-8",
+      "name": "八分分解",
+      "meter": "4/4",
+      "kind": "arpeggio",
+      "description": "低音、3、2、3、1、3、2、3弦。低音弦随和弦自动选择。",
+      "events": [
+        {
+          "step": 0,
+          "action": "pluck",
+          "string": "bass",
+          "accent": true
+        },
+        {
+          "step": 1,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        },
+        {
+          "step": 2,
+          "action": "pluck",
+          "string": 2,
+          "accent": false
+        },
+        {
+          "step": 3,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        },
+        {
+          "step": 4,
+          "action": "pluck",
+          "string": 1,
+          "accent": false
+        },
+        {
+          "step": 5,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        },
+        {
+          "step": 6,
+          "action": "pluck",
+          "string": 2,
+          "accent": false
+        },
+        {
+          "step": 7,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        }
+      ]
+    },
+    {
+      "id": "waltz-3",
+      "name": "三拍圆舞曲",
+      "meter": "3/4",
+      "kind": "arpeggio",
+      "description": "第一拍低音，第2、3拍轻拨高音三弦。",
+      "events": [
+        {
+          "step": 0,
+          "action": "pluck",
+          "string": "bass",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "pluck",
+          "strings": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "step": 4,
+          "action": "pluck",
+          "strings": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sway-6",
+      "name": "六八摇摆",
+      "meter": "6/8",
+      "kind": "arpeggio",
+      "description": "两大拍、每拍三等分：低音、3、2、1、2、3弦。速度按大拍计算。",
+      "events": [
+        {
+          "step": 0,
+          "action": "pluck",
+          "string": "bass",
+          "accent": true
+        },
+        {
+          "step": 1,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        },
+        {
+          "step": 2,
+          "action": "pluck",
+          "string": 2,
+          "accent": false
+        },
+        {
+          "step": 3,
+          "action": "pluck",
+          "string": 1,
+          "accent": true
+        },
+        {
+          "step": 4,
+          "action": "pluck",
+          "string": 2,
+          "accent": false
+        },
+        {
+          "step": 5,
+          "action": "pluck",
+          "string": 3,
+          "accent": false
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "down",
+    "up",
+    "cut",
+    "chuck",
+    "pluck",
+    "rest"
+  ],
+  "keys": {
+    "chords": "Q W E / A S D (1–6 aliases; tap to latch)",
+    "chordKeys": [
+      "Q",
+      "W",
+      "E",
+      "A",
+      "S",
+      "D"
+    ],
+    "down": "H / ArrowDown",
+    "up": "Y / ArrowUp",
+    "bass": "Space",
+    "cut": "Semicolon",
+    "chuck": "Quote",
+    "palmMute": "Shift (hold)",
+    "treble": "M",
+    "pause": "P",
+    "strings": [
+      "U:6",
+      "I:5",
+      "O:4",
+      "J:3",
+      "K:2",
+      "L:1"
+    ],
+    "stop": "Escape"
+  },
+  "gestures": {
+    "chords": "左手比1–5或拇指加小指的6；握拳保持。默认C Dm Em F G Am，以当前歌曲六槽为准",
+    "down": "右手张掌短促下挥；缓慢回位不弹",
+    "up": "右手张掌短促上挥",
+    "pluck": "手腕停稳，手掌略斜向摄像头；拇指轻收拨低音，食指3、中指2、无名指1；小指自然放松，松开再拨",
+    "treble": "食指、中指、无名指一起轻收，小指自然放松，合拨3、2、1弦",
+    "cut": "五指全部收紧成拳，停止余音；松开后可再次止音",
+    "chuck": "四根长手指收拢，拇指留在外侧，整掌短促下拍，发嚓声并收掉余音",
+    "palmMute": "移到演奏手外侧的着色区域内弹短音；移回正常区恢复延音，不用开关手势"
+  },
+  "inputModes": [
+    "gesture",
+    "keyboard"
+  ],
+  "gesturePluck": {
+    "thumb": "current chord bass",
+    "index": 3,
+    "middle": 2,
+    "ring": 1,
+    "simultaneous": true,
+    "screenPositionIndependent": true,
+    "automaticPreparation": true
+  },
+  "lyrics": {
+    "vocalMode": [
+      "vocal",
+      "instrumental"
+    ],
+    "sources": [
+      "user-provided",
+      "public-domain",
+      "licensed",
+      "original"
+    ],
+    "alignment": "phrase",
+    "maxCues": 512,
+    "maxTextLength": 300,
+    "cueIndices": "zero-based bar and step; end excluded"
+  },
+  "gameplay": {
+    "direction": "left-to-right",
+    "difficulties": [
+      "easy",
+      "score"
+    ],
+    "judges": [
+      "timing",
+      "chord",
+      "action",
+      "string",
+      "palmMute"
+    ],
+    "inputModeLockedDuringRun": true
+  }
+}

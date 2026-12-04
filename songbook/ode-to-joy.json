@@ -1,0 +1,170 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "欢乐颂 · 主题流行扫弦伴奏",
+  "song": "欢乐颂 / Ode to Joy",
+  "attribution": "贝多芬《第九交响曲》主题；此处为新编 C 大调16小节简化伴奏。",
+  "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528",
+  "meter": "4/4",
+  "bpm": 66,
+  "notes": [
+    "附公版德语原词与中文译意；人声唱旋律，右手弹主题的简化扫弦伴奏。",
+    "先把节奏念成“下、空、下上、空上、下上”，再开始换和弦。",
+    "可先在上方选择“四拍入门”熟悉和弦，再练本谱的流行八分。"
+  ],
+  "bars": [
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "收尾"
+    }
+  ],
+  "vocalMode": "vocal",
+  "lyrics": {
+    "language": "de",
+    "version": "Schiller 公版德语原词 · 主题首节",
+    "source": "public-domain",
+    "sourceUrl": "https://de.wikisource.org/wiki/An_die_Freude_(Schiller)",
+    "cues": [
+      {
+        "bar": 0,
+        "step": 0,
+        "endBar": 1,
+        "endStep": 8,
+        "text": "Freude, schöner Götterfunken,",
+        "translation": "欢乐如神圣而明亮的火光"
+      },
+      {
+        "bar": 2,
+        "step": 0,
+        "endBar": 3,
+        "endStep": 8,
+        "text": "Tochter aus Elysium,",
+        "translation": "来自乐土的女儿"
+      },
+      {
+        "bar": 4,
+        "step": 0,
+        "endBar": 5,
+        "endStep": 8,
+        "text": "Wir betreten feuertrunken,",
+        "translation": "我们怀着炽热的心走来"
+      },
+      {
+        "bar": 6,
+        "step": 0,
+        "endBar": 7,
+        "endStep": 8,
+        "text": "Himmlische, dein Heiligtum!",
+        "translation": "走进你光明的殿堂"
+      },
+      {
+        "bar": 8,
+        "step": 0,
+        "endBar": 9,
+        "endStep": 8,
+        "text": "Deine Zauber binden wieder,",
+        "translation": "你的力量让人重新相连"
+      },
+      {
+        "bar": 10,
+        "step": 0,
+        "endBar": 11,
+        "endStep": 8,
+        "text": "Was die Mode streng geteilt;",
+        "translation": "抚平习俗造成的分隔"
+      },
+      {
+        "bar": 12,
+        "step": 0,
+        "endBar": 13,
+        "endStep": 8,
+        "text": "Alle Menschen werden Brüder,",
+        "translation": "让所有人彼此如兄弟"
+      },
+      {
+        "bar": 14,
+        "step": 0,
+        "endBar": 15,
+        "endStep": 8,
+        "text": "Wo dein sanfter Flügel weilt.",
+        "translation": "在你温柔双翼的守护下"
+      }
+    ]
+  }
+}

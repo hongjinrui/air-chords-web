@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="选择手势或键盘，独立弹完整首歌。逐拍教学、歌词谱与滚动跟奏。">
+  <title>空气吉他 · 把和弦交给双手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b382b'/%3E%3Cpath d='m43 12 9 9-18 18c3 9-9 20-17 12S20 31 27 34Z' fill='%23dce9ad'/%3E%3Ccircle cx='27' cy='41' r='5' fill='%231b382b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=0.6.0">
+  <link rel="stylesheet" href="./game.css?v=0.6.0">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="空气吉他首页">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="m29 6 7 7-12 13c3 6-5 15-12 9S13 20 19 23Z"/><circle cx="19" cy="29" r="4"/><path d="m21 26 11-13"/></svg></span>
+        <span><strong>空气吉他<span class="brand-english">AIR CHORDS</span></strong><small>没有吉他，也可以弹唱。</small></span>
+      </a>
+      <a class="text-button manual-link" href="./manual.html" target="_blank" rel="noopener">完整操作手册 ↗</a><button class="text-button" id="helpButton"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3h.01"/></svg>演奏指南</button>
+    </header>
+
+    <main>
+      <section class="input-mode-panel" aria-label="选择演奏方式">
+        <div class="input-mode-top"><div><small>先选一种方式，整首都用它弹</small><div class="input-mode-switch" role="group" aria-label="演奏方式"><button id="gestureInputMode" aria-pressed="true">手势模式</button><button id="keyboardInputMode" aria-pressed="false">键盘模式</button></div></div><button id="beginLesson" class="small-button">先练4步</button></div>
+        <p id="inputModeSummary"></p>
+      </section>
+      <div class="workspace">
+        <section class="stage-column" aria-label="手势演奏区域">
+          <div class="performance-surface" id="performanceSurface" tabindex="-1">
+          <div class="camera-view">
+            <div class="camera-toolbar"><span class="live-tag" id="cameraStatus">摄像头未开启</span><span id="stageCurrent" class="current-chord">Am</span><button class="stage-icon" id="swapHands" title="交换选和弦与弹奏的手" aria-label="交换左右手">左右手互换</button><button class="stage-icon" id="stopCamera" hidden>关闭摄像头</button></div>
+            <div class="camera-stage" id="cameraStage">
+              <video id="webcam" autoplay playsinline muted aria-label="镜像摄像头画面"></video>
+              <canvas id="handCanvas" aria-label="手部骨骼识别画面"></canvas>
+              <div class="strings" id="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="camera-intro" id="cameraIntro">
+                <h1>选好和弦，双手弹唱。</h1>
+                <p class="intro-description">左手比数字选和弦，右手挥动扫弦。<br>拇指拨低音，食指、中指、无名指拨高音。</p>
+                <button class="camera-start" id="startCamera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 9 5-3v12l-5-3"/></svg><span>开启手势演奏</span></button>
+                <span class="privacy-note">开启后自动适应双手，画面仅在本机处理</span>
+              </div>
+              <div class="strum-flash" id="strumFlash" aria-hidden="true"></div>
+            </div>
+            <section class="calibration-panel" id="calibrationPanel" aria-label="自动适应双手" hidden><div class="calibration-heading"><strong>先做3个动作，自动准备</strong><span id="calibrationStep">1 / 3</span></div><p id="calibrationInstruction"></p><p class="calibration-note" id="calibrationNote">让双手完整入镜。</p><progress id="calibrationProgress" max="1" value="0" aria-label="手势自动采集进度"></progress></section>
+            <div class="gesture-feedback" id="gestureFeedback" hidden><span id="leftFeedback">左手：等待手势</span><span id="rightFeedback">右手：等待手势</span></div>
+            <p class="tone-status" id="handTone" role="status">主区域 · 自然延音</p><p class="camera-hint" id="stageHint">左手选和弦，右手到拍点再弹。</p>
+          </div>
+          <section id="dancePanel" class="dance-panel" aria-labelledby="danceHeading" hidden>
+            <div class="dance-heading"><div><p>PLAY WITH THE BEAT</p><h2 id="danceHeading">滚动跟奏</h2></div><button id="exitGame" class="dance-text-button">返回自由演奏</button></div>
+            <label class="sr-only" for="gameSongSelect">跟奏歌曲</label><select id="gameSongSelect" aria-label="跟奏歌曲"></select>
+            <div class="game-options"><label>当前方式<span id="gameInputModeLabel" class="game-mode-badge">手势模式</span></label><label>节奏<select id="gameDifficulty"><option value="easy">入门 · 正拍下扫</option><option value="score">原谱 · 动作与弦号</option></select></label><label>BPM<input id="gameTempo" type="number" min="40" max="160" value="68" inputmode="numeric"></label></div>
+            <details class="game-tuning"><summary>起始段落与延迟补偿</summary><div class="game-options game-secondary"><label>从这里开始<select id="gameStartBar"><option value="0">从头开始</option></select></label><label class="game-latency">手势延迟补偿<input id="gameLatency" type="range" min="0" max="250" value="80" step="10"><output id="gameLatencyValue">80 ms</output></label></div></details>
+            <div class="game-cue"><span id="gameCueLeft">左手 · 准备和弦</span><strong id="gameCueRight">右手 · 等待拍点</strong><small id="gameProgress">按当前演奏方式准备</small></div>
+            <div class="game-track-wrap"><canvas id="gameTrack" aria-label="从左向右滚动的动作提示，卡片到判定线时演奏"></canvas><span class="game-track-hint">提示向右移动 · 到竖线时弹奏</span></div>
+            <div class="game-lyric-box"><p id="gameLyricCurrent">选择一首歌，开始跟奏</p><p id="gameLyricTranslation"></p><p id="gameLyricNext"></p></div>
+            <div class="game-result-row"><strong id="gameFeedback" role="status">动作、和弦和拍点都对，才算命中</strong><span id="gameStats">命中 0 · 连击 0</span></div>
+            <div class="game-controls"><button id="startGame">开始跟奏</button><button id="pauseGame" disabled>暂停</button><button id="stopGame">停止</button><button id="gameSettings" class="dance-text-button" aria-pressed="false">演奏设置</button></div>
+            <p id="gameInstruction" class="game-instruction">入门档每拍下扫一次；原谱档按每格动作弹。整首保持当前演奏方式。</p>
+          </section>
+          </div>
+          <section id="lessonPanel" class="lesson-panel" aria-labelledby="lessonProgress" hidden><div class="lesson-heading"><strong id="lessonProgress">入门练习 1 / 4</strong><button id="endLesson">结束练习</button></div><p id="lessonGoal"></p><p id="lessonFeedback" role="status"></p><button id="lessonSong" class="small-button" hidden>用小星星练歌</button></section>
+          <div class="stage-caption"><span class="caption-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span id="captionText">一把看不见的吉他，一段听得见的心情。</span></span><span class="audio-status" id="audioStatus">木吉他音色</span></div>
+          <p class="camera-message" id="cameraMessage" role="status" hidden></p>
+          <section class="rhythm-panel" aria-labelledby="rhythmHeading"><div class="studio-section-heading"><h2 id="rhythmHeading">给和弦一点节奏</h2><span id="rhythmMeter"></span></div><div class="rhythm-toolbar"><label class="sr-only" for="rhythmSelect">节奏型</label><div class="select-wrap"><select id="rhythmSelect"></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></div><button class="small-button" id="previewRhythm">试听一小节</button><label class="check-label"><input type="checkbox" id="metronome">节拍器</label></div><div id="rhythmGrid" class="rhythm-grid" aria-label="节奏拍点"></div><p id="rhythmDescription" class="studio-note"></p></section>
+        </section>
+
+        <aside class="control-panel" aria-label="演奏控制">
+          <div class="now-playing-label"><span>NOW PLAYING</span><span class="sound-meter" id="soundMeter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="chord-display" aria-live="polite" aria-atomic="true"><h2 id="chordName">Am</h2><p id="chordFullName">A 小三和弦</p></div>
+          <div class="chord-diagram" id="chordDiagram" aria-label="Am 吉他指法图"></div>
+          <p class="chord-notes" id="chordNotes">C · E · G</p><p id="soundingChord" class="studio-note">实音 C · 指型不变</p>
+          <div class="panel-divider"></div>
+          <p id="modeOperationSummary" class="mode-operation-summary"></p>
+          <div class="recognition-settings"><label for="sensitivity">扫弦响应</label><div class="select-wrap"><select id="sensitivity"><option value="sensitive">灵敏</option><option value="standard" selected>标准</option><option value="steady">稳健</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></div><small id="calibrationStatus">开启摄像头后自动适应双手</small></div>
+
+          <label class="transpose-field" for="transpose">全局移调（半音）<select id="transpose"><option value="-12">-12</option><option value="-11">-11</option><option value="-10">-10</option><option value="-9">-9</option><option value="-8">-8</option><option value="-7">-7</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0" selected>+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option><option value="7">+7</option><option value="8">+8</option><option value="9">+9</option><option value="10">+10</option><option value="11">+11</option><option value="12">+12</option></select><small id="transposeStatus">原音高</small></label><div class="technique-controls"><button id="cutSound"><span>停住余音</span><kbd>;</kbd></button><button id="chuckSound"><span>拍弦 · 嚓</span><kbd>'</kbd></button><button id="palmMute" aria-pressed="false"><span>按住发短音</span><kbd>Shift</kbd></button></div>
+          <label class="auto-control"><span><strong>自动伴奏试听</strong><small>听节奏示范，不参与跟奏判定</small></span><input type="checkbox" id="autoPlay" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
+          <div class="slider-field"><div><label for="tempo">速度</label><output for="tempo" id="tempoValue">84 <small>BPM</small></output></div><input id="tempo" type="range" min="40" max="160" value="84" step="1" aria-label="速度 BPM"></div>
+          <div class="slider-field"><div><label for="volume">音量</label><output for="volume" id="volumeValue">43<small>%</small></output></div><input id="volume" type="range" min="0" max="100" value="43" step="1" aria-label="音量百分比"></div>
+          <button class="play-button" id="playChord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span>下扫</span><kbd>↓</kbd></button>
+        </aside>
+      </div>
+
+      <section class="chord-section" aria-label="选择和弦"><div class="section-heading"><span>六个槽位，清楚地换和弦。</span><span><span id="chordModeHint">左手选择和弦，右手发声才响</span></span></div><div class="chord-cards" id="chordCards"></div><details class="slot-settings"><summary>当前六个槽位 · <span id="slotSummary"></span></summary><p class="studio-note">默认按C大调顺阶排列。曲目可指定六个和弦；数字是槽位号，和弦键点按锁定后松开。</p><div id="slotEditor" class="slot-editor"></div></details></section>
+      <section class="string-panel" aria-labelledby="stringHeading"><div class="studio-section-heading"><h2 id="stringHeading">一根弦，一点细节</h2><span>6 弦低音 · 1 弦高音</span></div><div class="string-buttons" id="stringButtons"></div><button id="pluckTreble" class="small-button treble-button">合拨高音3弦 <kbd>M</kbd></button><p class="studio-note" id="pickingHint">轻收对应手指：拇指拨低音，食指3弦，中指2弦，无名指1弦。</p><p class="studio-note">6弦最低、1弦最高。停音会收掉余音；闷音让新弹出的音更短。只用所选演奏方式完成整首。</p></section>
+      <section class="songbook-panel" aria-labelledby="songbookHeading"><div class="studio-section-heading"><div><p class="intro-eyebrow">READ WITH YOUR HANDS</p><h2 id="songbookHeading">看得懂的手势谱</h2></div><span>左手选和弦 · 右手照格子弹</span></div><div class="songbook-toolbar"><label class="sr-only" for="songSelect">选择手势谱</label><div class="select-wrap"><select id="songSelect"><option>谱库加载中…</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></div><button class="small-button" id="importScore">导入 JSON</button><button class="small-button" id="downloadScore">下载当前谱</button><input id="scoreFile" type="file" accept=".json,application/json" hidden></div><h3 id="scoreTitle">正在加载手势谱</h3><p id="scoreMeta" class="studio-note"></p><p id="scoreLyricsInfo" class="score-lyrics-info"></p><p id="scoreReadingGuide" class="score-reading-guide"></p><div class="score-legend"><span>左手先选和弦</span><span>右手到拍点再弹</span><span>等＝保留余音</span><span>停音＝立即收声</span></div><details class="score-note-details"><summary>编配与歌词版本说明</summary><ul id="scoreNotes" class="score-notes"></ul></details><div class="score-controls"><button id="demoScore" class="small-button" aria-pressed="false">听示范</button><button id="practiceScore" class="small-button" aria-pressed="false">跟拍练习</button><button id="enterGame" class="small-button" aria-pressed="false">滚动跟奏</button><button id="stopScore" class="small-button">停止</button><span id="scoreExpected"></span></div><p id="scoreProgress" class="score-progress" role="status">选择一首手势谱开始。</p><p id="scoreError" class="camera-message" role="alert" hidden></p><div id="scoreBars" class="score-bars" aria-label="分小节手势谱"></div></section>
+      <details class="rehearsal-panel"><summary>真人验收练习 · 80 BPM</summary><p>验证回位误响、无名指连带拨弦、止音与闷音切换。使用手势模式；每次会先选C，再给4拍预备。这里只记录实际输入，舒适度由你观察。</p><div class="rehearsal-controls"><label>练习<select id="rehearsalType"><option value="down">8次下扫：快下扫、缓慢回位</option><option value="arp">8音分解：5-3-2-3-1-3-2-3</option><option value="control">控音：下扫-止音-闷扫-自然扫（两遍）</option></select></label><button id="startRehearsal" class="small-button">开始记录</button><button id="stopRehearsal" class="small-button">停止记录</button><button id="exportRehearsal" class="small-button" disabled>导出记录</button></div><p id="rehearsalStatus" role="status">尚未记录真人练习。自动化替身验证不能代替真人验收。</p><label class="human-observation">你的观察（会一起导出）<input id="rehearsalNote" type="text" maxlength="300" placeholder="例如：第4次回位误响；无名指轻收是否舒适"></label></details>
+      <footer class="page-footer"><span><span class="little-line"></span>随手弹一段，慢慢也成歌。</span><span>耳机里，声音更好听。</span></footer>
+    </main>
+  </div>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><button id="closeHelp" class="dialog-close" aria-label="关闭演奏指南">×</button><p class="intro-eyebrow">先学四步，再练一首歌</p><h2 id="helpTitle">把手放对，把拍点弹对。</h2><h3 id="helpModeName"></h3><ol id="helpSteps" class="help-steps"></ol><p id="helpExtraActions" class="help-extra-actions"></p><button id="helpStartLesson" class="small-button">现在练这4步</button><details class="guitar-scope"><summary>这把空气吉他能做什么？</summary><p>已支持：六个槽位的切换、全局移调、上下扫弦、逐弦拨奏、高音三弦合拨、安静止音、拍弦嚓声和闷音。每次动作只发一次音，分解伴奏要按提示逐次拨弦。</p><p>尚未支持：任意品位旋律、击弦/勾弦、滑音、推弦、揉弦、泛音。左手数字是和弦选择手势，不是实体吉他的按品指法。</p></details><div class="help-note">手势模式整首用双手；键盘模式整首用按键。切换演奏方式前先停止本次跟奏。摄像头画面只在本机处理。</div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js?v=0.6.0"></script>
+</body>
+</html>

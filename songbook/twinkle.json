@@ -1,0 +1,194 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "小星星 · 四拍入门伴奏",
+  "song": "小星星 / Ah! vous dirai-je, maman",
+  "attribution": "法国传统旋律；此处为新编 C 大调简化伴奏，附公版原词及中文译意，不含旋律转录。",
+  "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2236",
+  "meter": "4/4",
+  "bpm": 72,
+  "notes": [
+    "用可按附带的公版英语原词唱旋律，中文行是译意，双手负责伴奏。",
+    "每格是半拍。下扫只在标着“下”的格子发声，“—”让余音自然延续。",
+    "同一小节出现两个和弦时，第3拍换和弦；可提前半拍准备数字手势。"
+  ],
+  "bars": [
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "A"
+    },
+    {
+      "chord": "F",
+      "pattern": "down-4",
+      "section": "A",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "pattern": "down-4",
+      "section": "A",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "G",
+      "pattern": "down-4",
+      "section": "A",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "B",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "F"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "B",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "G"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "B",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "F"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "B",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "G"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "down-4",
+      "section": "A 再现"
+    },
+    {
+      "chord": "F",
+      "pattern": "down-4",
+      "section": "A 再现",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "pattern": "down-4",
+      "section": "A 再现",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "G",
+      "pattern": "down-4",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    }
+  ],
+  "vocalMode": "vocal",
+  "lyrics": {
+    "language": "en",
+    "version": "Jane Taylor 公版英语原词 · 常唱首节",
+    "source": "public-domain",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/77549",
+    "cues": [
+      {
+        "bar": 0,
+        "step": 0,
+        "endBar": 1,
+        "endStep": 8,
+        "text": "Twinkle, twinkle, little star,",
+        "translation": "小星在夜空轻轻闪耀"
+      },
+      {
+        "bar": 2,
+        "step": 0,
+        "endBar": 3,
+        "endStep": 8,
+        "text": "How I wonder what you are!",
+        "translation": "我好奇你究竟是什么"
+      },
+      {
+        "bar": 4,
+        "step": 0,
+        "endBar": 5,
+        "endStep": 8,
+        "text": "Up above the world so high,",
+        "translation": "高高挂在大地的上方"
+      },
+      {
+        "bar": 6,
+        "step": 0,
+        "endBar": 7,
+        "endStep": 8,
+        "text": "Like a diamond in the sky.",
+        "translation": "像天空中一颗明亮的钻石"
+      },
+      {
+        "bar": 8,
+        "step": 0,
+        "endBar": 9,
+        "endStep": 8,
+        "text": "Twinkle, twinkle, little star,",
+        "translation": "小星在夜空轻轻闪耀"
+      },
+      {
+        "bar": 10,
+        "step": 0,
+        "endBar": 11,
+        "endStep": 8,
+        "text": "How I wonder what you are!",
+        "translation": "我好奇你究竟是什么"
+      }
+    ]
+  }
+}

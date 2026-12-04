@@ -1,0 +1,175 @@
+/* Layout is in normal document flow; video and canvas are the only overlays. */
+:root{line-height:1.65}
+.stage-column,.performance-surface,.camera-view,.dance-panel{min-width:0}
+.performance-surface{scroll-margin-top:16px}
+.camera-view{scroll-margin-top:16px}
+.camera-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;background:#e6edda;border:1px solid #d3dfc2;border-radius:12px 12px 0 0}
+.camera-toolbar .live-tag{font-size:12px;letter-spacing:0;color:#557248;min-width:0;white-space:normal}
+.current-chord{font-size:20px;font-weight:650;line-height:1.2;color:#244d36}
+.camera-toolbar .stage-icon{position:static;margin:0 0 0 auto;font-size:13px;color:#45613b;background:#f6f9ed;border:1px solid #c8d7b4;white-space:normal}
+.camera-toolbar .stage-icon:last-child{margin-left:0}
+.camera-stage,.camera-stage.camera-on{position:relative;aspect-ratio:16/9;width:100%;height:auto;min-height:0;border-radius:0 0 12px 12px}
+.camera-stage video{object-fit:contain}
+.camera-stage.camera-on:after{display:none}
+.camera-intro{position:relative;inset:auto;min-height:100%;width:100%;padding:24px;gap:14px;letter-spacing:0}
+.camera-intro h1{font-size:clamp(22px,2.2vw,30px);line-height:1.4;letter-spacing:0;margin:0}
+.camera-intro .intro-description{font-size:16px;line-height:1.8;letter-spacing:0;margin:0;max-width:36em}
+.camera-intro .privacy-note{font-size:12px;line-height:1.6;margin:0;letter-spacing:0;opacity:.8}
+.camera-start{font-size:16px;min-height:44px;padding:10px 20px;flex-shrink:0}
+.camera-stage:has(.camera-intro:not([hidden])){aspect-ratio:auto;min-height:320px;display:grid;place-items:center}
+.camera-hint{font-size:14px;line-height:1.75;color:#6a8058;margin:10px 0 0}
+.gesture-feedback{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;pointer-events:none}
+.gesture-feedback span{min-width:0;display:block;padding:9px 12px;font-size:14px;line-height:1.65;color:#405e34;background:#eaf0dd;border-radius:6px;overflow-wrap:anywhere}
+.gesture-feedback span.ready{color:#254e31;background:#d9eabc}
+.calibration-panel{position:static;inset:auto;margin:12px 0 0;padding:18px;background:#f5fae9;border:1px solid #b8cf96;color:#29452e;border-radius:10px;box-shadow:none;backdrop-filter:none}
+.calibration-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;line-height:1.6}
+.calibration-heading>span{font-size:14px;margin-left:0}
+.calibration-panel>p{font-size:18px;line-height:1.8;margin:12px 0}
+.calibration-panel .calibration-note{font-size:14px;line-height:1.7;min-height:0;margin:8px 0 12px}
+.calibration-panel progress{height:7px;margin:0}
+.recognition-settings{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;margin:16px 0}
+.recognition-settings>label{grid-column:auto;grid-row:auto;font-size:14px;white-space:normal}
+.recognition-settings>.select-wrap{grid-column:auto;grid-row:auto;margin:0}
+.recognition-settings>small{grid-column:1/-1;font-size:12px;line-height:1.7}
+.recognition-settings select,.select-wrap select{font-size:14px;min-height:36px}
+.stage-caption{align-items:flex-start;flex-wrap:wrap;gap:8px 20px;font-size:14px;line-height:1.75}
+.caption-heading{min-width:0;align-items:flex-start;letter-spacing:0}
+.caption-heading svg{flex-shrink:0;margin-top:3px}
+.audio-status{font-size:12px;white-space:normal}
+.mode-operation-summary,.studio-note{font-size:14px;line-height:1.8}
+.chord-cards{gap:12px}
+.chord-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:18px;min-height:112px;text-align:left}
+.chord-card>span:first-child{min-width:0;display:flex;flex-direction:column;gap:8px}
+.chord-card .card-name{font-size:30px;line-height:1.2;letter-spacing:0}
+.chord-card .card-mood{font-size:14px;line-height:1.5;margin:0}
+.chord-card .card-key{position:static;inset:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;line-height:1.5}
+.chord-card .card-key span{display:inline}
+.chord-card .card-key kbd{font-size:14px}
+.chord-card .card-active{display:none}
+.chord-card[aria-pressed=true]{border-color:#83a459;box-shadow:inset 0 0 0 1px #b0c58d}
+.section-heading,.studio-section-heading{flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+.section-heading>span:last-child,.studio-section-heading>span{font-size:13px;line-height:1.6}
+.input-mode-panel{padding:18px 20px;margin-bottom:20px;background:#fafbf3;border:1px solid #dce1ce;border-radius:12px}
+.input-mode-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.input-mode-top small{display:block;font-size:14px;line-height:1.7;color:#688255;margin-bottom:10px}
+.input-mode-switch{display:flex;gap:10px}
+.input-mode-switch button{font:inherit;font-size:16px;padding:10px 22px;background:#edf2e2;color:#426238;border:1px solid #cbd8bb;border-radius:7px;min-height:44px}
+.input-mode-switch button[aria-pressed=true]{background:#244b37;color:#f1f8e4;border-color:#244b37}
+#inputModeSummary{font-size:16px;line-height:1.8;color:#5e7950;margin:14px 0 0}
+.technique-controls button{font-size:14px;gap:8px;flex-wrap:wrap;line-height:1.6}
+.technique-controls kbd{font-size:12px}
+.string-buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.string-button{min-width:0;min-height:92px;padding:14px;gap:12px}
+.string-name{font-size:16px;line-height:1.5}
+.string-note{font-size:14px;line-height:1.5;margin-top:8px}
+.string-line{display:none}
+.treble-button{margin-top:14px}
+.treble-button kbd{font:13px monospace;margin-left:8px}
+body[data-input-mode=keyboard] .string-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-input-mode=keyboard] .recognition-settings,body[data-input-mode=keyboard] .camera-start,body[data-input-mode=keyboard] .privacy-note,body[data-input-mode=keyboard] #stageCurrent{display:none}
+body[data-input-mode=gesture] .play-button kbd,body[data-input-mode=gesture] .string-button kbd,body[data-input-mode=gesture] .technique-controls kbd,body[data-input-mode=gesture] .treble-button kbd{display:none}
+body[data-input-mode=gesture] .chord-card:disabled,body[data-input-mode=gesture] .string-button:disabled{opacity:1;cursor:default}
+.string-button.unplayable{opacity:.4!important}
+.rhythm-grid{display:block}
+.beat-grid{display:grid;grid-template-columns:repeat(var(--beats,4),minmax(0,1fr));gap:10px}
+.beat-group{min-width:0;border:1px solid #d5e1c1;border-radius:7px;background:#f7f9ef;padding:7px}
+.beat-title{display:block;text-align:center;font-size:14px;line-height:1.6;font-weight:500;color:#5c7847;padding:3px 0 9px}
+.beat-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:76px;padding:9px 4px;margin-bottom:7px;background:#eaf0dc;border:1px solid transparent;border-radius:5px;overflow-wrap:anywhere}
+.beat-action:last-child{margin:0}
+.beat-action.active{border-color:#82a452;background:#d9e9b9}
+.subbeat-label{font-size:12px;line-height:1.5;color:#7b9162}
+.action-instruction{font-size:16px;line-height:1.65;color:#35562b}
+.score-bar-heading{font-size:14px;line-height:1.7;margin-bottom:12px}
+.score-bar .score-lyric{font-size:18px;line-height:1.8;color:#2c4930;margin:0 0 8px;border:0;padding:0}
+.score-bar .score-lyric-translation{font-size:14px;line-height:1.8;margin:0 0 10px;color:#72865b}
+.score-left-actions{margin:12px 0;color:#426637}
+.score-left-actions p{font-size:15px;line-height:1.8;margin:5px 0}
+.score-reading-guide{font-size:16px;line-height:1.8;color:#4d6a3b;border-left:3px solid #a5c077;padding:12px;background:#edf3df;border-radius:0 6px 6px 0}
+.score-lyrics-info,.score-note-details{font-size:14px;line-height:1.8;color:#71845e}
+.score-note-details summary{cursor:pointer}
+.lesson-panel{margin-top:16px;padding:20px;border:1px solid #b9cb9b;background:#f5f9e9;border-radius:10px}
+.lesson-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.lesson-heading strong{font-size:15px;font-weight:500;color:#5e7d41}
+.lesson-heading button{font:inherit;font-size:14px;border:0;background:transparent;color:#758760}
+#lessonGoal{font-size:20px;line-height:1.8;color:#2e5031;margin:14px 0 10px}
+#lessonFeedback{font-size:14px;line-height:1.8;color:#71845b;margin:0 0 10px}
+.is-good{color:#237741!important}.is-bad{color:#ae334a!important}
+.help-steps{font-size:16px;line-height:1.9;padding-left:24px;color:#49603d}
+.help-steps li{padding:6px 0 12px}
+.help-extra-actions,.guitar-scope{font-size:15px;line-height:1.9;color:#6e815b}
+.guitar-scope{margin:20px 0}.guitar-scope summary{cursor:pointer}
+#performanceSurface:focus{outline:none}#performanceSurface:focus-visible{outline:2px solid #96b16b;outline-offset:5px}
+.workspace.game-open{grid-template-columns:minmax(0,1fr)}
+.game-open>.control-panel,.game-open .rhythm-panel{display:none}
+.game-open.game-settings-open>.control-panel{display:block;max-width:430px}
+.game-open .performance-surface{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}
+.game-open .camera-view{position:sticky;top:16px}
+.dance-panel{background:#15382e;border:1px solid #416047;border-radius:14px;color:#edf5df;padding:20px;box-shadow:0 6px 24px #163b2010}
+.dance-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.dance-heading p{font-size:12px;letter-spacing:1px;color:#bed093;margin:0 0 4px}
+.dance-heading h2{font-size:24px;line-height:1.4;font-weight:550;margin:0}
+.dance-text-button{font:inherit;font-size:14px;background:transparent;color:#c3d3af;border:0;padding:7px 0;cursor:pointer}
+.dance-panel select,.dance-panel input[type=number]{box-sizing:border-box;width:100%;min-width:0;min-height:40px;border:1px solid #647754;border-radius:5px;background:#24483a;color:#ecf5db;font:inherit;font-size:14px;padding:7px 9px}
+.game-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 66px;gap:10px;margin:14px 0}
+.game-options label{font-size:14px;line-height:1.6;color:#bbceac;display:flex;flex-direction:column;gap:7px;min-width:0}
+.game-mode-badge{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #70825d;border-radius:5px;font-size:14px;background:#34513d;color:#e4f0cc}
+.game-secondary{grid-template-columns:1fr 1fr}
+.game-tuning{font-size:14px;line-height:1.7;color:#b9cca7;margin:12px 0}.game-tuning summary{cursor:pointer}
+.game-latency input{width:100%;accent-color:#d3e9a7}.game-latency output{font-size:12px}
+.game-cue{display:flex;flex-direction:column;gap:8px;margin:16px 0 12px;min-width:0}
+.game-cue>span,.game-cue>strong{font-size:16px;line-height:1.75;color:#e1edbe;white-space:normal;font-weight:500;overflow-wrap:anywhere}
+.game-cue small{font-size:13px;line-height:1.6;color:#b5cba7}
+.game-track-wrap{position:relative;background:#0b211d;border:1px solid #486448;border-radius:8px;overflow:hidden;min-width:0}
+#gameTrack{width:100%;height:150px;display:block}
+.game-track-hint{position:absolute;bottom:5px;left:10px;font-size:12px;line-height:1.5;color:#adc398;pointer-events:none}
+.game-lyric-box{margin:16px 0;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.game-lyric-box p{margin:0;overflow-wrap:anywhere}
+#gameLyricCurrent{font-size:20px;line-height:1.7;font-weight:500;color:#f3f8df;padding-bottom:8px;background:linear-gradient(90deg,#c9e89d var(--lyric-progress,0%),#71937055 0) bottom left/100% 2px no-repeat}
+#gameLyricTranslation{font-size:14px;line-height:1.7;color:#c0d4ac}#gameLyricNext{font-size:14px;line-height:1.7;color:#adc5a4}
+.game-result-row{display:flex;flex-direction:column;gap:8px;min-height:56px;margin:14px 0}
+.game-result-row strong{font-size:15px;line-height:1.8;font-weight:500;color:#d7e5bb;overflow-wrap:anywhere}
+.game-result-row .is-good{color:#81efad!important}.game-result-row .is-bad{color:#ffb2bb!important}.game-result-row .is-partial{color:#eddd86}
+#gameStats{font-size:13px;line-height:1.6;color:#b3c6a1}
+.game-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.game-controls>button{font:inherit;font-size:14px;line-height:1.6;min-height:42px;padding:8px 12px;border:1px solid #708257;border-radius:5px;color:#e7f2cf;background:#2d5140;cursor:pointer}
+.game-controls>button:first-child{background:#d1e6a5;color:#203c2d;border-color:#d1e6a5}
+.game-controls>button:disabled{opacity:.45;cursor:default}.game-controls .dance-text-button{margin-left:auto;border:0;background:transparent;color:#b3c5a1;padding:7px 2px}
+.game-instruction{font-size:14px;line-height:1.8;color:#b5cca9;margin:14px 0 0}
+.game-running #gameSongSelect,.game-running .game-options,.game-running .game-tuning,.game-running .game-instruction{display:none}
+.game-running .dance-heading p{display:none}
+@media(max-width:1000px){.score-bars{grid-template-columns:1fr}.chord-card{padding:14px;gap:8px}.chord-card .card-name{font-size:28px}.chord-card .card-key{font-size:12px}.chord-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){
+ .stage-column{display:block;width:100%;order:0}.workspace{display:flex;flex-direction:column}.control-panel{display:block;order:1}.rhythm-panel{margin-top:18px}
+ .input-mode-panel{padding:16px}.input-mode-switch button{padding:9px 17px}.input-mode-top .small-button{font-size:14px}.input-mode-top{align-items:flex-start}
+ .game-open .performance-surface{grid-template-columns:minmax(0,1fr);gap:16px}.game-open .camera-view{position:static}.game-open .camera-stage{aspect-ratio:16/9;height:auto}
+ .camera-intro{padding:24px 16px}.camera-stage:has(.camera-intro:not([hidden])){min-height:290px}
+ .gesture-feedback{gap:8px}.gesture-feedback span{font-size:14px;padding:8px 10px}.camera-hint{font-size:14px}
+ .recognition-settings{grid-template-columns:minmax(0,1fr) 100px;grid-column:auto;grid-row:auto}.chord-display{padding-top:8px}.chord-diagram{margin-top:12px}.chord-notes{margin-bottom:14px}
+ .dance-panel{padding:16px}.game-options{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 62px;gap:8px}.game-options label{font-size:13px}.game-mode-badge{font-size:13px}.game-options select{font-size:13px;padding:7px 5px}
+ .game-running .performance-surface{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,40%);grid-template-areas:'cue camera' 'track track' 'lyrics lyrics' 'result result' 'controls controls';gap:12px;background:#15382e;padding:14px;border:1px solid #416047;border-radius:12px;color:#edf5df}
+ .game-running .dance-panel{display:contents}.game-running .dance-heading{display:none}.game-running .camera-view{grid-area:camera;min-width:0}.game-running .game-cue{grid-area:cue;margin:0;gap:8px;justify-content:center}.game-running .game-track-wrap{grid-area:track}.game-running .game-lyric-box{grid-area:lyrics;margin:0;min-height:80px}.game-running .game-result-row{grid-area:result;margin:0}.game-running .game-controls{grid-area:controls}
+ .game-running .camera-toolbar{padding:6px 8px;gap:6px;min-height:30px;background:#24483a;border:0;border-radius:6px 6px 0 0}.game-running .camera-toolbar .live-tag{font-size:12px;color:#c4d8b0}.game-running .camera-toolbar .stage-icon{display:none}.game-running .current-chord{font-size:16px;color:#e8f6d5}.game-running .camera-stage{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;border-radius:0 0 6px 6px}
+ .game-running .gesture-feedback{display:block;margin-top:6px}.game-running .gesture-feedback #leftFeedback{font-size:12px;padding:5px 7px;background:#24483a;color:#e2f0ce}.game-running #rightFeedback,.game-running .camera-hint,.game-running #gameSettings{display:none}.game-running .game-cue>span,.game-running .game-cue>strong{font-size:15px;line-height:1.7}
+ body[data-input-mode=keyboard] .game-running .camera-view{display:none}body[data-input-mode=keyboard] .game-running .performance-surface{grid-template-columns:minmax(0,1fr);grid-template-areas:'cue' 'track' 'lyrics' 'result' 'controls'}
+}
+@media(max-width:600px){
+ .app-shell{padding:18px 14px}.brand strong{font-size:19px}.brand small{font-size:12px}.brand-english{display:none}.site-header{gap:12px;margin-bottom:20px}.text-button{font-size:14px;padding-left:0}
+ .chord-card{grid-template-columns:1fr;padding:14px;gap:12px;min-height:0}.chord-card .card-key{flex-direction:row;justify-content:space-between;align-items:center;width:100%}.chord-card .card-name{font-size:30px}.chord-card .card-mood{font-size:14px}
+ .beat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.beat-action{min-height:76px;padding:9px 5px}.beat-title{font-size:14px}.action-instruction{font-size:16px}.score-bar{padding:14px}.score-bars{max-height:680px}
+ .string-buttons,body[data-input-mode=keyboard] .string-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.string-button{min-height:90px;padding:14px}
+ .gesture-feedback{grid-template-columns:1fr}.camera-toolbar .stage-icon{font-size:12px;padding:6px 8px}.calibration-panel{padding:16px}.calibration-panel>p{font-size:17px}.calibration-heading{font-size:14px}
+ .camera-intro .intro-description{font-size:16px}.camera-intro h1{font-size:24px}.camera-intro .privacy-note{font-size:12px;max-width:22em}.camera-hint{font-size:14px}
+ .studio-section-heading h2{font-size:18px}.studio-section-heading>span{font-size:13px}.studio-note{font-size:14px}.score-reading-guide{font-size:16px}.score-left-actions p{font-size:15px}.score-bar .score-lyric{font-size:18px}
+ .game-controls>button{min-height:42px;padding:8px 10px}.game-running .game-controls{gap:8px}.game-running .game-result-row{min-height:54px}.game-result-row strong{font-size:14px}
+ .lesson-panel{padding:16px}#lessonGoal{font-size:18px}.help-steps{font-size:16px}
+}
+
+/* Added settings use normal document flow, including at narrow widths. */
+.site-header{flex-wrap:wrap;gap:12px}.manual-link{margin-left:auto;text-decoration:none;font-size:13px}
+.tone-status{padding:0 16px;margin:10px 0 0;font-size:13px;color:#d6bf88}body[data-input-mode="keyboard"] .tone-status{display:none}
+.transpose-field{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;font-size:14px;margin:18px 0}.transpose-field small{grid-column:1/-1;color:#687761;line-height:1.5}.transpose-field select,.slot-field select,.rehearsal-controls select{border:1px solid #bdc8af;background:#fafbf6;border-radius:6px;padding:8px;font:inherit;min-width:0;color:#243f30}
+.slot-settings{margin-top:16px}.slot-settings summary{font-size:14px;line-height:1.8;cursor:pointer}.slot-editor{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:12px}.slot-field{display:grid;gap:6px;font-size:13px}.technique-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.technique-controls button{gap:8px;min-width:0}.technique-controls button:last-child{grid-column:1/-1}
+.rehearsal-panel{border-top:1px solid #c8cfbc;padding:22px 0;line-height:1.8}.rehearsal-panel summary{cursor:pointer;font-weight:600}.rehearsal-panel p{font-size:14px;max-width:74ch}.rehearsal-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.rehearsal-controls label{display:grid;gap:6px;max-width:100%}.human-observation{display:grid;gap:6px;max-width:650px;font-size:14px}.human-observation input{padding:10px;font:inherit;border:1px solid #bdc8af;border-radius:6px;min-width:0;width:100%}.rehearsal-controls select{max-width:100%}
+@media(max-width:600px){.slot-editor{grid-template-columns:repeat(3,minmax(0,1fr))}.site-header .manual-link{margin-left:0}.site-header .brand{width:100%}.slot-settings summary span{display:block}.chord-card .card-key kbd{font-size:12px}.rehearsal-controls{align-items:stretch}.rehearsal-controls label{width:100%}}
+
+.tone-status{color:#80612f}.game-running .tone-status{color:#dfd1a6;padding:0 6px;font-size:12px;line-height:1.5;margin:6px 0}.camera-toolbar{column-gap:10px}

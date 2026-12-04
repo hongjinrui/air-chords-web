@@ -1,0 +1,150 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "两只老虎 · 八分分解伴奏",
+  "song": "两只老虎 / Frère Jacques",
+  "attribution": "法国传统轮唱旋律；此处为新编简化伴奏，使用公版法语原词，附中文译意。",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques",
+  "meter": "4/4",
+  "bpm": 64,
+  "notes": [
+    "可唱附带的公版法语原词，右手弹八分分解伴奏；中文行是译意。",
+    "“拨低”在 C 和弦弹第5弦，在 G 和弦弹第6弦。",
+    "最后两小节：第1拍 C，第2拍 G，第3拍回到 C；先慢速练换和弦。"
+  ],
+  "bars": [
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 2,
+          "chord": "G"
+        },
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 2,
+          "chord": "G"
+        },
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    }
+  ],
+  "vocalMode": "vocal",
+  "lyrics": {
+    "language": "fr",
+    "version": "法国传统儿歌 · 公版法语原词",
+    "source": "public-domain",
+    "sourceUrl": "https://doi.org/10.3288/book2",
+    "cues": [
+      {
+        "bar": 0,
+        "step": 0,
+        "endBar": 0,
+        "endStep": 8,
+        "text": "Frère Jacques,",
+        "translation": "雅克弟兄"
+      },
+      {
+        "bar": 1,
+        "step": 0,
+        "endBar": 1,
+        "endStep": 8,
+        "text": "Frère Jacques,",
+        "translation": "雅克弟兄"
+      },
+      {
+        "bar": 2,
+        "step": 0,
+        "endBar": 2,
+        "endStep": 8,
+        "text": "Dormez-vous ?",
+        "translation": "你还在睡吗？"
+      },
+      {
+        "bar": 3,
+        "step": 0,
+        "endBar": 3,
+        "endStep": 8,
+        "text": "Dormez-vous ?",
+        "translation": "你还在睡吗？"
+      },
+      {
+        "bar": 4,
+        "step": 0,
+        "endBar": 4,
+        "endStep": 8,
+        "text": "Sonnez les matines !",
+        "translation": "快敲响晨祷的钟"
+      },
+      {
+        "bar": 5,
+        "step": 0,
+        "endBar": 5,
+        "endStep": 8,
+        "text": "Sonnez les matines !",
+        "translation": "快敲响晨祷的钟"
+      },
+      {
+        "bar": 6,
+        "step": 0,
+        "endBar": 6,
+        "endStep": 8,
+        "text": "Ding, dang, dong.",
+        "translation": "叮，当，咚"
+      },
+      {
+        "bar": 7,
+        "step": 0,
+        "endBar": 7,
+        "endStep": 8,
+        "text": "Ding, dang, dong.",
+        "translation": "叮，当，咚"
+      }
+    ]
+  }
+}

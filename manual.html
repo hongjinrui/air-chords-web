@@ -1,0 +1,247 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空气吉他 · 操作手册 0.6</title><style>
+:root{--ink:#203e30;--muted:#627467;--line:#ced8c8;--paper:#f4f3ec;--green:#dceab8;--rust:#9d542e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Microsoft YaHei",system-ui,sans-serif}main{width:min(1040px,100%);padding:42px 28px 90px;margin:auto}header{padding:12px 0 24px;border-bottom:2px solid var(--ink)}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--muted)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;margin:12px 0}h2{font-size:26px;line-height:1.5;margin:0 0 20px}h3{font-size:18px;line-height:1.6;margin:0 0 6px}p{margin:10px 0}a{color:#28644c;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0;font-size:14px}section{padding-top:38px;scroll-margin-top:20px}.number{display:inline-grid;place-items:center;background:var(--ink);color:white;width:32px;height:32px;font-size:16px;border-radius:50%;margin-right:10px;vertical-align:3px}.lead{max-width:780px;font-size:18px}.notice{padding:16px 20px;border-left:4px solid #9eaf79;background:#e8eddd;font-size:14px}.note{color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,figure{margin:0;background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.cards p{font-size:14px}.hands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.hands figure{padding:4px}.hands svg,.fingers svg{display:block;width:100%;height:auto}.fingers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fingers figure{padding:8px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button,button.read{font:inherit;border:1px solid #acb99b;background:white;color:var(--ink);border-radius:7px;padding:8px 18px;cursor:pointer}.tabs [aria-selected=true]{background:var(--ink);color:white}.action{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.5fr);gap:28px;padding:20px 0;border-top:1px solid var(--line)}.action p{margin:0}.real{font-size:14px;color:var(--muted)}.mode-copy{align-self:center}.action [hidden]{display:none}.keyboard{display:grid;grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr);gap:22px}.keyboard-panel{padding:18px;background:#fffef9;border:1px solid var(--line);border-radius:12px;min-width:0}.key-grid{display:grid;gap:6px}.left-keys{grid-template-columns:repeat(3,minmax(0,1fr))}.right-keys{grid-template-columns:repeat(6,minmax(0,1fr))}.key{border:1px solid #bac5ad;border-bottom:3px solid #abb89e;background:#f4f6ed;color:var(--ink);padding:8px 2px;border-radius:6px;min-width:0;min-height:61px;cursor:pointer;font:inherit}.key:hover,.key:focus-visible{background:#e1edc6}.key kbd{font:700 17px/1.4 system-ui;display:block}.key span{display:block;font-size:12px;line-height:1.6}.space{grid-column:1/-1}.four{grid-column:span 4}.left-keys .space{font-size:14px}.key-info{padding:12px 16px;background:#e5ecdb;border-radius:7px;min-height:56px;font-size:14px}.techniques{display:grid;grid-template-columns:1fr 1fr;gap:16px}.techniques .card{display:grid;grid-template-columns:115px 1fr;gap:14px;align-items:center}.techniques svg{width:100%;height:auto}.flow{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.flow .card{flex:1;min-width:160px}.flow strong{display:block}.flow .arrow{align-self:center}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.beat{padding:14px 8px;border:1px solid var(--line);border-radius:8px;background:#fffef9;line-height:1.6;text-align:center;font-size:14px}.beat b{display:block;font-size:13px;color:var(--muted)}.beat.current{background:#dceab8;border-color:#698b44}.beat small{display:block;font-size:12px}.reading-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.reading-controls label{display:flex;align-items:center;gap:8px;font-size:14px}.reading-controls select{font:inherit;padding:6px;border:1px solid #aaba99;border-radius:5px;background:white}.checklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.checklist .card p{font-size:14px}.checklist h3{font-size:17px}li{margin:8px 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:540px}td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#e8eddd}footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}kbd.inline{border:1px solid #b8c3ac;border-radius:4px;padding:1px 6px;background:white;font:14px system-ui}button:disabled{opacity:.55}.pill{display:inline-block;margin:6px 6px 0 0;padding:2px 10px;background:#e7eddb;border-radius:15px;font-size:12px}.sources{font-size:13px}svg text{font-family:"Microsoft YaHei",system-ui,sans-serif}
+@media(max-width:700px){main{padding:22px 16px 60px}.hands{grid-template-columns:repeat(3,minmax(0,1fr))}.cards,.checklist{grid-template-columns:1fr}.fingers{grid-template-columns:repeat(2,minmax(0,1fr))}.action{grid-template-columns:1fr;gap:8px}.keyboard{grid-template-columns:1fr}.keyboard-panel{padding:12px}.techniques{grid-template-columns:1fr}h2{font-size:23px}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{font-size:16px}.left-keys{max-width:220px}.right-keys{gap:4px}.key span{font-size:11px}.key kbd{font-size:15px}.flow .arrow{display:none}.notice{padding:12px 14px}nav{gap:8px 16px}.techniques .card{grid-template-columns:90px 1fr;padding:12px}}
+</style></head><body><main><header><p class="eyebrow">AIR CHORDS / OPERATION MANUAL / 0.6</p><h1>先选和弦，再把节奏弹出来。</h1><p class="lead">一份能照着做的操作手册：真实吉他的动作，怎样变成手势或按键。先选一种演奏方式，整首都用它。</p><span class="pill">当前实现 · 0.6</span><span class="pill">HTML · 可离线阅读</span><span class="pill">2026-12-04</span><nav aria-label="手册目录"><a href="#logic">分工</a><a href="#chords">左手</a><a href="#actions">动作对照</a><a href="#picking">右手姿势</a><a href="#keys">键位图</a><a href="#score">读谱</a><a href="#tests">真人验收</a><a href="#scope">能力边界</a></nav><p class="notice">这是一把预设和弦的民谣伴奏工具。换和弦本身不发声；听示范是自动播放，跟奏分数只来自实际输入。真人识别率和舒适度仍需实际试弹，不能用替身测试代替。</p></header>
+<section id="logic"><h2><span class="number">1</span>三件事，各司其职</h2><div class="cards"><article class="card"><h3>选音 · 左手</h3><p>决定接下来弹哪一个和弦。手势或和弦键只选音，保持选中后无需持续重复。</p></article><article class="card"><h3>发声 · 右手</h3><p>到拍点才扫、拨或拍弦。每次动作只发一次音。分解伴奏需要逐个拨出音符。</p></article><article class="card"><h3>控音 · 停与短</h3><p>握拳 / 分号安静止音。外侧区 / 按住Shift发短音。拍弦另有嚓声，休止保留余音。</p></article></div><div class="flow" style="margin-top:18px"><div class="card"><strong>1 选择方式</strong>手势 / 键盘二选一</div><span class="arrow">→</span><div class="card"><strong>2 准备演奏</strong>手势开启后按3步提示自动适应；键盘直接点按选和弦</div><span class="arrow">→</span><div class="card"><strong>3 练四步</strong>选C → 下扫 → 低音 → 止音</div></div></section>
+<section id="chords"><h2><span class="number">2</span>左手：默认顺阶六槽</h2><p>默认 <strong>1=C，2=Dm，3=Em，4=F，5=G，6=Am</strong>。下图是选和弦的数字手势；实体吉他的按品图只解释发出的音，不需要在空气中按这些品位。</p><div class="hands"><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>1 = C：只伸食指</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-1-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-1-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-1-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="42.500732421875" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">1 = C</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="56" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="74" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="92" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="36" y="46" width="43" height="16" rx="8" ry="8" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="41.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">只伸食指</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>2 = Dm：食指＋中指</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-2-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-2-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-2-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="41.720458984375" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">2 = Dm</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="74" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="92" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="36" y="46" width="43" height="16" rx="8" ry="8" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="35.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">食指＋中指</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>3 = Em：食中无三指</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-3-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-3-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-3-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="33.486083984375" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">3 = Em</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="92" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="36" y="46" width="43" height="16" rx="8" ry="8" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="35.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">食中无三指</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>4 = F：四指，拇指收回</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-4-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-4-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-4-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="43.480224609375" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">4 = F</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="36" y="46" width="43" height="16" rx="8" ry="8" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="23.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">四指，拇指收回</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>5 = G：五指，拇指打开</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-5-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-5-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-5-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="35.017578125" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">5 = G</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="23.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">五指，拇指打开</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>6 = Am：拇指＋小指</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-6-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-6-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-6-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="33.14990234375" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">6 = Am</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="56" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="74" y="70" width="14" height="24" rx="7" ry="7" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(90%,92%,91%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="35.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">拇指＋小指</text>
+		</g>
+	</g>
+</svg></figure></div><p class="note">1：食指；2：食指＋中指；3：食中无三指；4：四指、拇指收回；5：五指张开；6：拇指＋小指。小指跟着无名指抬起时，先放松再重做；左手握拳保持已选和弦。</p><div class="notice">自定义曲目可替换六槽。例如 1=C、2=E7、3=Em、4=F、5=G7、6=Am。此时数字是槽位号，不能当作乐理级数。界面、滚动提示、JSON与可读谱用同一张槽位表；整首不换槽。</div><p>全局移调在演奏前设置：<strong>+2半音</strong>相当于变调夹2品的实音变化。仍比1选C指型，发出D和弦实音。所有扫弦和拨弦一起移调，拍弦嚓声不变调。</p></section>
+<section id="actions"><h2><span class="number">3</span>吉他动作 → 我该怎么做</h2><p>选择下面一种方式查看操作；不要在一首歌中交替两种输入。</p><div class="tabs" role="tablist" aria-label="操作方式"><button id="handTab" role="tab" aria-selected="true" data-choice="gesture">手势模式</button><button id="keyTab" role="tab" aria-selected="false" data-choice="keyboard">键盘模式</button></div><div id="actionList" aria-live="polite"><article class="action"><div><h3>选和弦</h3><p class="real">实体琴左手按弦，决定哪些音可发声。</p></div><p class="mode-copy" data-mode="gesture">左手比1–6，等和弦名锁定；握拳保留当前和弦。</p><p class="mode-copy" data-mode="keyboard" hidden>左手点按QWE / ASD后松开；1–6是别名。</p></article><article class="action"><div><h3>下扫 / 上扫</h3><p class="real">右手依次扫过多根弦；上下扫顺序不同。</p></div><p class="mode-copy" data-mode="gesture">张掌短促下挥 / 上挥。要出声的动作带发力峰值；空拍缓慢回位。</p><p class="mode-copy" data-mode="keyboard" hidden>右食指H下扫、Y上扫；↓/↑保留为别名。</p></article><article class="action"><div><h3>单弦 / 合拨</h3><p class="real">手指拨一根弦，或数指同时拨数根弦。</p></div><p class="mode-copy" data-mode="gesture">手腕停稳，拇指低音、食指3、中指2、无名指1，轻收再松开；多指等幅轻收为合拨，小指放松。</p><p class="mode-copy" data-mode="keyboard" hidden>UIO拨6/5/4弦，JKL拨3/2/1弦；空格自动低音；M合拨3+2+1。</p></article><article class="action"><div><h3>安静止音</h3><p class="real">手接触琴弦，让已响的余音停下。</p></div><p class="mode-copy" data-mode="gesture">五指全部收紧成拳。小指也收起；张开后可再次止音。</p><p class="mode-copy" data-mode="keyboard" hidden>右小指按 ;（分号）。</p></article><article class="action"><div><h3>X 拍弦 / Chuck</h3><p class="real">带打击声的节奏动作，同时收掉余音。</p></div><p class="mode-copy" data-mode="gesture">四根长手指收拢，拇指留在外侧；整掌短促向下拍。只有下拍出嚓声，缓慢回位不响。</p><p class="mode-copy" data-mode="keyboard" hidden>右小指按单引号键（分号右侧），发短促嚓声。</p></article><article class="action"><div><h3>闷音 / Palm mute</h3><p class="real">掌侧轻靠琴桥附近，弹出的音更短、更暗。</p></div><p class="mode-copy" data-mode="gesture">把右手移到外侧着色区，再扫或拨；移回主区域恢复延音。区边有缓冲，不用V或记住开关。</p><p class="mode-copy" data-mode="keyboard" hidden>左小指按住Shift再扫或拨；松开恢复。</p></article><article class="action"><div><h3>休止 / 等待</h3><p class="real">谱面这一格不发新音；是否保留余音取决于记号。</p></div><p class="mode-copy" data-mode="gesture">不做发力扫弦或屈指拨弦。等待允许余音继续；要立即停才握拳。</p><p class="mode-copy" data-mode="keyboard" hidden>不按发声键；要立即停才按分号。</p></article><article class="action"><div><h3>力度</h3><p class="real">弹弦触弦速度与力度影响音量和音头。</p></div><p class="mode-copy" data-mode="gesture">扫得较快，音量较强、扫过多弦所用时间较短；轻扫较柔。拨弦当前用固定力度。</p><p class="mode-copy" data-mode="keyboard" hidden>单次按键固定力度；节奏示范按accent标记重音。</p></article><article class="action"><div><h3>变调夹 / 移调</h3><p class="real">变调夹改变实音，保留相对指型。</p></div><p class="mode-copy" data-mode="gesture">演奏前设置全局移调：-12到+12半音。左手数字不变。</p><p class="mode-copy" data-mode="keyboard" hidden>同一移调设置作用于所有扫弦和拨弦；无需另按组合键。</p></article></div></section>
+<section id="picking"><h2><span class="number">4</span>右手：拨弦停腕，扫弦发力</h2><p>摄像头前手掌略斜向镜头，可从约45°尝试，让屈指动作更容易看见，手指不要互相遮挡。角度是姿势建议，不是要求你精确摆到某个度数。</p><div class="fingers"><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>拇指 p：当前和弦低音</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-7-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-7-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-7-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="39.80712890625" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">拇指 p</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<path d="M 14,55 L 40,43 Z" style="stroke: rgb(41%,59%,29%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 40,43 L 31,42 Z" style="stroke: rgb(41%,59%,29%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 40,43 L 35,51 Z" style="stroke: rgb(41%,59%,29%); stroke-linecap: butt; stroke-width: 2;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="29.0" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">当前和弦低音</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>食指 i：3 弦</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-8-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-8-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-8-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="42.953125" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">食指 i</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<path d="M 45,113 L 45,93 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 45,93 L 41,98 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 45,93 L 49,98 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="53.7060546875" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">3 弦</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>中指 m：2 弦</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-9-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-9-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-9-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="37.121826171875" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">中指 m</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<path d="M 63,116 L 63,96 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 63,96 L 59,101 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 63,96 L 67,101 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="53.7060546875" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">2 弦</text>
+		</g>
+	</g>
+</svg></figure><figure><svg  preserveAspectRatio="xMinYMin meet" viewBox="0 0 130 185" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>无名指 a：1 弦</title>
+	<desc>结合相邻动作说明阅读；手指高亮和箭头表示关注的手指与运动方向。</desc>
+	<clipPath id="manual-10-clip">
+		<rect x="0" y="0" width="130" height="185"/>
+	</clipPath>
+	<g id="manual-10-group" transform="scale(1,-1) translate(0,-185)" style="clip-path: url(#manual-10-clip)">
+		<g transform="">
+			<rect x="0" y="0" width="130" height="185" rx="10" ry="10" style="stroke: rgb(84%,88%,86%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			<text x="32.058349609375" y="162" style="font-family: ManualCN-Bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">无名指 a</text>
+			<g transform=" matrix(0.7,0,0,0.7,24,32)">
+				<rect x="32" y="23" width="73" height="67" rx="20" ry="20" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+				<rect x="38" y="79" width="14" height="54" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="56" y="82" width="14" height="67" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="74" y="80" width="14" height="59" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(86%,91%,81%); fill-rule: evenodd;"/>
+				<path d="M 81,114 L 81,94 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 81,94 L 77,99 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<path d="M 81,94 L 85,99 Z" style="stroke: rgb(33%,49%,22%); stroke-linecap: butt; stroke-width: 2;"/>
+				<rect x="92" y="71" width="14" height="45" rx="7" ry="7" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="5" y="64" width="46" height="17" rx="8" ry="8" style="stroke: rgb(9%,23%,20%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+				<rect x="46" y="0" width="42" height="33" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,95%); fill-rule: evenodd;"/>
+			</g>
+			<text x="53.7060546875" y="12" style="font-family: ManualCN; font-size: 12px;fill: rgb(39%,47%,43%); stroke:none;" transform="translate(0,24) scale(1,-1)">1 弦</text>
+		</g>
+	</g>
+</svg></figure></div><p>手腕先停稳，再轻收对应手指。松开才可再次拨；无名指不必用力扣到底，小指自然放松。<strong>p+i（拇指＋食指）可以合拨</strong>，不再承担OK止音。三根高音指一起等幅轻收可合拨3、2、1弦。</p><div class="techniques"><article class="card"><svg viewBox="0 0 120 140" role="img" aria-label="五指全收成拳，拇指压在收拢的四指前方，表示安静止音"><path d="M34 124V99C18 88 16 68 22 52Q27 39 39 44Q44 31 57 38Q65 30 77 40Q94 36 98 54L101 85Q102 102 87 111V124" fill="#e7edcf" stroke="#4d6e46" stroke-width="3"/><path d="M31 57Q26 47 34 44M48 52V42M66 51V40M83 54V45M95 76Q79 59 51 69Q36 79 51 90L80 94" fill="none" stroke="#4d6e46" stroke-width="3"/></svg><div><h3>安静止音</h3><p>五指全部收紧成拳，拇指也收起。停住余音，不产生嚓声；保持握拳不会连发。</p></div></article><article class="card"><svg viewBox="0 0 120 140" role="img" aria-label="四指收拢、拇指伸在外侧，整掌向下短拍表示拍弦"><path d="M38 100V87C21 77 23 51 33 40Q40 31 49 39Q56 27 67 37Q77 28 86 42Q100 38 101 55V76L110 51Q116 42 119 52L115 84Q113 96 94 106" fill="#e7edcf" stroke="#4d6e46" stroke-width="3"/><path d="M40 49V40M57 47V38M74 48V38M91 51V44M64 112V135m-9-10 9 10 9-10" fill="none" stroke="#4d6e46" stroke-width="3"/></svg><div><h3>X拍弦 · 嚓</h3><p>四指收拢，拇指留在外侧，再整掌向下短拍。向上缓慢回位不响；下次短拍可再次发声。</p></div></article></div><div class="cards" style="margin-top:16px"><article class="card"><h3>扫弦与回位</h3><p>要响：张掌短促挥动。不要响：缓慢返回。算法结合位移、速度峰值和加速度；快速回抬仍可能被理解为上扫，因此空拍不要甩腕。</p></article><article class="card"><h3>闷音跟着位置走</h3><p>着色带在演奏手外侧，避开上下扫弦路径。移进去弹短音，退回主区恢复；不做V，不记开关。穿过边界本身不发新音。</p></article><article class="card"><h3>双手完整入镜</h3><p>一只手离开画面时不继续发声。重新入镜先张掌停稳，再弹；不把闭手入镜、寻找手的位置当成一次拨弦。</p></article></div></section>
+<section id="keys"><h2><span class="number">5</span>键盘：左手选音，右手弹奏</h2><p>和弦键<strong>点按锁定后松开</strong>。右手拇指放空格，中指I/K，无名指O/L，小指负责分号与单引号；食指负责Y/H、U/J和M。键位图可点击查看分工。</p><div class="keyboard"><article class="keyboard-panel"><h3>左手 · 六槽</h3><div class="key-grid left-keys"><button class="key " type="button" data-description="左手点按Q，选第1槽C，随后松开；不发声。"><kbd>Q</kbd><span>C</span></button><button class="key " type="button" data-description="左手点按W，选第2槽Dm，随后松开；不发声。"><kbd>W</kbd><span>Dm</span></button><button class="key " type="button" data-description="左手点按E，选第3槽Em，随后松开；不发声。"><kbd>E</kbd><span>Em</span></button><button class="key " type="button" data-description="左手点按A，选第4槽F，随后松开；不发声。"><kbd>A</kbd><span>F</span></button><button class="key " type="button" data-description="左手点按S，选第5槽G，随后松开；不发声。"><kbd>S</kbd><span>G</span></button><button class="key " type="button" data-description="左手点按D，选第6槽Am，随后松开；不发声。"><kbd>D</kbd><span>Am</span></button><button class="key space" type="button" data-description="左小指按住Shift时新音更短，松开恢复。"><kbd>Shift</kbd><span>按住闷音</span></button></div><p class="note">左小指按住Shift闷音。1–6为选槽别名。</p></article><article class="keyboard-panel"><h3>右手 · 发声 / 控音</h3><div class="key-grid right-keys"><button class="key " type="button" data-description="食指按Y上扫。"><kbd>Y</kbd><span>上扫</span></button><button class="key " type="button" data-description="食指按U拨第6弦；C等和弦不弹这根弦。"><kbd>U</kbd><span>6弦</span></button><button class="key " type="button" data-description="中指按I拨第5弦。"><kbd>I</kbd><span>5弦</span></button><button class="key " type="button" data-description="无名指按O拨第4弦。"><kbd>O</kbd><span>4弦</span></button><button class="key " type="button" data-description="暂停或继续滚动跟奏。"><kbd>P</kbd><span>暂停</span></button><span></span><button class="key " type="button" data-description="食指按H下扫。"><kbd>H</kbd><span>下扫</span></button><button class="key " type="button" data-description="食指按J拨第3弦。"><kbd>J</kbd><span>3弦</span></button><button class="key " type="button" data-description="中指按K拨第2弦。"><kbd>K</kbd><span>2弦</span></button><button class="key " type="button" data-description="无名指按L拨第1弦。"><kbd>L</kbd><span>1弦</span></button><button class="key " type="button" data-description="小指按分号，安静停止余音。"><kbd>;</kbd><span>止音</span></button><button class="key " type="button" data-description="小指按单引号，发嚓声并收掉余音。"><kbd>'</kbd><span>拍弦</span></button><span></span><button class="key " type="button" data-description="食指按M合拨3、2、1弦。"><kbd>M</kbd><span>合拨</span></button><span class="four"></span><button class="key space" type="button" data-description="右拇指按空格，拨实际所选和弦的最低可弹弦。"><kbd>Space</kbd><span>当前和弦低音</span></button></div></article></div><p class="key-info" id="keyInfo" role="status">点击一个键，查看由哪根手指负责、会发什么声音。</p><p class="note">普通键盘同时按多键可能丢键。不要长按和弦键；高音三弦合拨优先用M。P暂停/继续滚动跟奏，Esc停止。按实体键位识别，输入法不改变字母键的作用；在文字输入框中打字不会弹奏。</p></section>
+<section id="score"><h2><span class="number">6</span>读谱：歌词、和弦、每拍动作</h2><p>有演唱的歌必须有歌词；器乐段可以留空，纯音乐才不附歌词。歌词按句对齐本谱，并不保证与任意原唱视频逐字同步。滚动跟奏时摄像头与谱在一起；卡片向右到判定线时做动作，正确绿、错误或漏弹红。</p><div class="notice"><strong>先看左手提示</strong>，提前锁定和弦；再看每拍上格“拍头”、下格“半拍后”。“等，不弹”保留余音，“止”才收音，“X拍”还有打击声。</div><h3 style="margin-top:22px">示例一小节 · C · 4/4 · 八分分解</h3><p>弦序是 <strong>5—3—2—3—1—3—2—3</strong>，不是八次换和弦。C最低可弹弦是5；换成Dm时低音改为4，其余高音分工不变。</p><div class="timeline" id="readSteps"><div class="beat"><b>第1拍</b>拍头：拇指5弦<small>半拍后：食指3弦</small></div><div class="beat"><b>第2拍</b>拍头：中指2弦<small>半拍后：食指3弦</small></div><div class="beat"><b>第3拍</b>拍头：无名指1弦<small>半拍后：食指3弦</small></div><div class="beat"><b>第4拍</b>拍头：中指2弦<small>半拍后：食指3弦</small></div></div><div class="reading-controls"><label>跟读方式<select id="readMode"><option value="gesture">手势动作</option><option value="keyboard">键盘按键</option></select></label><button class="read" id="nextStep">下一格</button><button class="read" id="resetStep">重看</button><span id="readingStatus" role="status">第1格：左手先选C，尚未发声。</span></div><p class="note">这是手动跟读演示，不计分、不自动发声。正式网页可先听示范，再进跟奏；示范不会替你得分。</p></section>
+<section id="tests"><h2><span class="number">7</span>先用真人跑通三段练习</h2><p>网页底部展开“真人验收练习”，以80 BPM给预备拍并记录实际动作。记录只含动作和时间，不含视频；填入你的观察后可导出JSON。</p><div class="checklist"><article class="card"><h3>A · 8次下扫</h3><p>张掌快下扫、缓慢回位。应当只听到8次；观察回位有没有误响。记录多余输入与漏弹，别只看命中数。</p></article><article class="card"><h3>B · 8音分解</h3><p>C低音5-3-2-3-1-3-2-3。观察无名指拨1弦时，2弦是否跟着响；试较轻的屈指和斜侧手掌。</p></article><article class="card"><h3>C · 控音切换</h3><p>主区下扫 → 握拳止音 → 外侧闷扫 → 主区自然扫，两遍。检查是否跟得上拍、是否舒服。</p></article></div><p class="notice">目前可做的是代码回归、录制轨迹回放和摄像头替身验证。它们证明规则能按输入工作，不能证明你在普通摄像头前的识别率。此版本不宣称已经通过真人舒适度验收。</p></section>
+<section id="scope"><h2><span class="number">8</span>做到哪里，还缺什么</h2><div class="table-wrap"><table><thead><tr><th>范围</th><th>当前实现</th></tr></thead><tbody><tr><td>民谣伴奏基础</td><td>六槽选和弦、上下扫弦、低音/高音拨奏与合拨、休止、止音、拍弦、闷音、扫弦力度、全局移调。</td></tr><tr><td>和弦库</td><td>C、Dm、Em、F、G、Am、D、E7、Fm、G7、Dsus4。每曲同时用六槽，曲内固定。</td></tr><tr><td>音色</td><td>木吉他采样；范围之外用最近采样变速变调。嚓声是短促噪声合成，尚非真实拍弦录音。</td></tr><tr><td>未覆盖</td><td>任意品位旋律、独奏、击勾弦、滑音、推弦、揉弦、泛音、点弦、轮指。拨弦当前没有独立力度输入。</td></tr><tr><td>仍待验证</td><td>不同手型、相机、光线下的识别率；长时间演奏舒适度；快速交替闷音与自然音的实用速度。</td></tr></tbody></table></div><p>这些映射是本软件的设计，不是实体吉他标准指法。需要超过六个和弦时先改编，不能在谱中偷偷要求中途换键盘或换槽。</p><div class="sources"><p>音乐动作参考：<a href="https://woodandsteel.taylorguitars.com/issue/2023-issue-3/feature-story/guitar-lesson-strumming-picking-and-palm-muting/">Taylor：扫弦、拨弦与掌侧闷音</a>。摄像头输出依据：<a href="https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web">MediaPipe Hand Landmarker 官方文档</a>。手势、阈值和键位映射是本项目方案；约45°等姿势建议仍需你实际试弹确认。</p></div></section><footer>空气吉他 Air Chords · 操作手册0.6。HTML与应用当前操作同步；旧版OK/V控音、空格止音、回车合拨已停用。</footer></main><script>
+const $$=s=>document.querySelectorAll(s);for(const button of $$('.tabs button'))button.addEventListener('click',()=>{for(const b of $$('.tabs button'))b.setAttribute('aria-selected',String(b===button));for(const copy of $$('.mode-copy'))copy.hidden=copy.dataset.mode!==button.dataset.choice;});for(const button of $$('.key'))button.addEventListener('click',()=>document.getElementById('keyInfo').textContent=button.dataset.description);
+let step=-1;const strings=[5,3,2,3,1,3,2,3],fingers={5:'拇指',3:'食指',2:'中指',1:'无名指'},keys={5:'Space',3:'J',2:'K',1:'L'};function show(){for(const [i,beat] of [...$$('.beat')].entries())beat.classList.toggle('current',Math.floor(step/2)===i);const mode=document.getElementById('readMode').value;document.getElementById('readingStatus').textContent=step<0?'先选C：手势1或键盘Q；当前尚未发声。':'第'+(step+1)+'格 · 第'+(Math.floor(step/2)+1)+'拍'+(step%2?'后半拍':'拍头')+'：'+(mode==='gesture'?fingers[strings[step]]+'轻收，拨'+strings[step]+'弦': '按'+keys[strings[step]]+'，拨'+strings[step]+'弦');}document.getElementById('nextStep').onclick=()=>{step=(step+1)%8;show();};document.getElementById('resetStep').onclick=()=>{step=-1;show();};document.getElementById('readMode').onchange=show;
+</script></body></html>
